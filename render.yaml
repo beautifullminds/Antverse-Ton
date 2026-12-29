@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: antverse-ton
+    runtime: node
+    plan: free
+    buildCommand: node --test webhook.test.mjs
+    startCommand: node bmton.mjs
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24.24.0"
+      - key: TON_WEBHOOK_TOKEN
+        sync: false
